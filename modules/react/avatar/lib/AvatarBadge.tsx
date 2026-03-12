@@ -18,8 +18,8 @@ export interface AvatarBadgeProps {
 const avatarBadgeStencil = createStencil({
   base: {
     position: 'absolute',
-    top: 0,
-    right: 0,
+    top: px2rem(-2),
+    right: px2rem(-2),
     width: px2rem(12),
     height: px2rem(12),
     borderRadius: system.shape.round,

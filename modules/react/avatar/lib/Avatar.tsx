@@ -85,7 +85,7 @@ export const avatarStencil = createStencil({
     justifyContent: 'center',
     padding: 0,
     border: 0,
-    overflow: 'hidden',
+    overflow: 'visible',
     cursor: 'default',
     pointerEvents: 'none',
     borderRadius: system.shape.round,
