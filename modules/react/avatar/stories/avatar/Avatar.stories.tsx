@@ -8,6 +8,7 @@ import {Image as ImageExample} from './examples/Image';
 import {LazyLoad as LazyLoadExample} from './examples/LazyLoad';
 import {ObjectFit as ObjectFitExample} from './examples/ObjectFit';
 import {Variant as VariantExample} from './examples/Variant';
+import {WithBadge as WithBadgeExample} from './examples/WithBadge';
 
 export default {
   title: 'Components/Indicators/Avatar (deprecated)',
@@ -45,4 +46,8 @@ export const ObjectFit = {
 
 export const Variant = {
   render: VariantExample,
+};
+
+export const WithBadge = {
+  render: WithBadgeExample,
 };

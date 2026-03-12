@@ -8,6 +8,7 @@ import {SystemIcon, SystemIconCircleSize, systemIconStencil} from '@workday/canv
 
 import {userIcon} from '@workday/canvas-system-icons-web';
 import {system} from '@workday/canvas-tokens-web';
+import {AvatarBadge} from './AvatarBadge';
 
 /**
  * @deprecated ⚠️ `AvatarVariant` is deprecated and will be removed in a future major version. Update your types and values to use the string literal of either `light` or `dark`.
@@ -59,6 +60,10 @@ export interface AvatarProps extends CSProps {
    * @default "contain"
    */
   objectFit?: Property.ObjectFit;
+  /**
+   * Children of the Avatar. Can contain an `Avatar.Badge` for status indication.
+   */
+  children?: React.ReactNode;
 }
 
 /**
@@ -248,7 +253,7 @@ export const avatarStencil = createStencil({
 export const Avatar = createComponent('button')({
   displayName: 'Avatar',
   Component: (
-    {variant, size = 'medium', altText, url, objectFit, ...elemProps}: AvatarProps,
+    {variant, size = 'medium', altText, url, objectFit, children, ...elemProps}: AvatarProps,
     ref,
     Element
   ) => {
@@ -298,10 +303,22 @@ export const Avatar = createComponent('button')({
       >
         <SystemIcon {...avatarStencil.parts.icon} icon={userIcon} />
         {url && <img {...avatarStencil.parts.image} src={url} alt={altText} onLoad={loadImage} />}
+        {children}
       </Element>
     );
   },
   subComponents: {
+    /**
+     * `Avatar.Badge` is a small circular indicator positioned at the top-right of the Avatar.
+     * It can be used to show status (alert, warning, or good/success).
+     *
+     * ```tsx
+     * <Avatar size="medium">
+     *   <Avatar.Badge variant="alert" />
+     * </Avatar>
+     * ```
+     */
+    Badge: AvatarBadge,
     /**
      * @deprecated ⚠️ `Avatar.Variant` is deprecated and will be removed in a future major version. Use the string literal of `light` or `dark`.
      */
