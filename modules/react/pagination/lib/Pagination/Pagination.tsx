@@ -23,6 +23,7 @@ import {AdditionalDetails} from './AdditionalDetails';
 import {GoToForm} from './GoTo/Form';
 import {GoToTextInput} from './GoTo/TextInput';
 import {GoToLabel} from './GoTo/Label';
+import {PageSizeSelect} from './PageSizeSelect';
 
 export {PaginationContext};
 
@@ -279,5 +280,34 @@ export const Pagination = createComponent('nav')({
      * ```
      */
     AdditionalDetails,
+    /**
+     * `Pagination.PageSizeSelect` is a dropdown that allows users to change the number of items
+     * displayed per page. It automatically resets to page 1 when the page size changes (configurable).
+     *
+     * ```tsx
+     * const [pageSize, setPageSize] = React.useState(25);
+     * const totalCount = 250;
+     * const lastPage = getLastPage(pageSize, totalCount);
+     *
+     * <Pagination aria-label="Pagination" lastPage={lastPage}>
+     *   <Pagination.Controls>
+     *     <Pagination.StepToPreviousButton aria-label="Previous" />
+     *     <Pagination.PageList>
+     *       {({state}) => state.range.map(page => (
+     *         <Pagination.PageListItem key={page}>
+     *           <Pagination.PageButton aria-label={`Page ${page}`} pageNumber={page} />
+     *         </Pagination.PageListItem>
+     *       ))}
+     *     </Pagination.PageList>
+     *     <Pagination.StepToNextButton aria-label="Next" />
+     *     <Pagination.PageSizeSelect value={pageSize} onChange={setPageSize} />
+     *   </Pagination.Controls>
+     * </Pagination>
+     * ```
+     *
+     * Note that you must set `aria-label` to meet accessibility standards. The component provides
+     * a default aria-label of "Items per page".
+     */
+    PageSizeSelect,
   },
 });
