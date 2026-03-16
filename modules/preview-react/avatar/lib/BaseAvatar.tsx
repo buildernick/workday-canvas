@@ -57,8 +57,9 @@ export const baseAvatarStencil = createStencil({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden',
+    overflow: 'visible',
     border: 'none',
+    position: 'relative',
     ...system.type.body.medium,
   }),
   modifiers: {

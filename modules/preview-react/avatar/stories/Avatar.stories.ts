@@ -10,6 +10,7 @@ import {Size as SizeExample} from './examples/Size';
 import {Variant as VariantExample} from './examples/Variant';
 import {Custom as CustomExample} from './examples/Custom';
 import {Decorative as DecorativeExample} from './examples/Decorative';
+import {WithBadge as WithBadgeExample} from './examples/WithBadge';
 
 export default {
   title: 'Preview/Avatar',
@@ -46,4 +47,8 @@ export const Custom: Story = {
 
 export const Decorative: Story = {
   render: DecorativeExample,
+};
+
+export const WithBadge: Story = {
+  render: WithBadgeExample,
 };
