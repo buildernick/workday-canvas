@@ -7,6 +7,7 @@ import {system} from '@workday/canvas-tokens-web';
 
 import {BaseAvatarProps, BaseAvatar, baseAvatarStencil} from './BaseAvatar';
 import {AvatarNameProps} from './AvatarName';
+import {AvatarBadge} from './AvatarBadge';
 
 export interface AvatarProps extends BaseAvatarProps, AvatarNameProps {
   /**
@@ -22,6 +23,10 @@ export interface AvatarProps extends BaseAvatarProps, AvatarNameProps {
    * If true, the Avatar won't forward the `name` prop to the `alt` attribute of the image. This is useful when the Avatar is purely decorative and is rendered next to a name or text.
    */
   isDecorative?: boolean;
+  /**
+   * Children of the Avatar. Can contain an `Avatar.Badge` for status indication.
+   */
+  children?: React.ReactNode;
 }
 
 export const avatarStencil = createStencil({
@@ -113,6 +118,7 @@ export const Avatar = createComponent('div')({
       preferredInitials,
       isDecorative,
       size,
+      children,
       ...elemProps
     }: AvatarProps,
     ref,
@@ -150,7 +156,21 @@ export const Avatar = createComponent('div')({
             {...avatarStencil.parts.avatarName}
           />
         )}
+        {children}
       </BaseAvatar>
     );
+  },
+  subComponents: {
+    /**
+     * `Avatar.Badge` is a small circular indicator positioned at the top-right of the Avatar.
+     * It can be used to show status (alert, warning, or good/success).
+     *
+     * ```tsx
+     * <Avatar size="medium">
+     *   <Avatar.Badge variant="alert" />
+     * </Avatar>
+     * ```
+     */
+    Badge: AvatarBadge,
   },
 });

@@ -11,6 +11,7 @@ import {GoToForm as GoToFormExample} from './examples/GoToForm';
 import {HoistedModel as HoistedModelExample} from './examples/HoistedModel';
 import {ResponsiveRange as ResponsiveRangeExample} from './examples/ResponsiveRange';
 import {RTL as RTLExample} from './examples/RTL';
+import {WithPageSize as WithPageSizeExample} from './examples/WithPageSize';
 
 export default {
   title: 'Components/Navigation/Pagination',
@@ -45,4 +46,7 @@ export const ResponsiveRange: Story = {
 };
 export const RTL: Story = {
   render: RTLExample,
+};
+export const WithPageSize: Story = {
+  render: WithPageSizeExample,
 };
