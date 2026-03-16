@@ -1,10 +1,9 @@
 import React from 'react';
 import {createComponent} from '@workday/canvas-kit-react/common';
-import {createStencil, px2rem} from '@workday/canvas-kit-styling';
-import {mergeStyles} from '@workday/canvas-kit-react/layout';
+import {createStencil, px2rem, handleCsProp, CSProps} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
-export interface AvatarBadgeProps {
+export interface AvatarBadgeProps extends CSProps {
   /**
    * The variant of the badge, representing different status states.
    * - `alert` (red): Critical or error state
@@ -61,7 +60,7 @@ export const AvatarBadge = createComponent('span')({
       <Element
         ref={ref}
         aria-hidden="true"
-        {...mergeStyles(elemProps, avatarBadgeStencil({variant}))}
+        {...handleCsProp(elemProps, avatarBadgeStencil({variant}))}
       />
     );
   },
